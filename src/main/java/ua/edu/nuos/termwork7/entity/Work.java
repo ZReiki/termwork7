@@ -1,16 +1,22 @@
 package ua.edu.nuos.termwork7.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.time.LocalDateTime;
 
+/**
+ * Закріплена робота (таблиця works): студент + керівник + тема (тема може бути ще не визначена).
+ */
 @Entity
-@Table(
-    name = "works",
-    uniqueConstraints = @UniqueConstraint(
-        name = "uq_works_period_student",
-        columnNames = {"period_id", "student_id"}
-    )
-)
+@Table(name = "works",
+        uniqueConstraints = @UniqueConstraint(name = "uq_works_period_student", columnNames = {"period_id", "student_id"}))
+@Getter
+@Setter
+@NoArgsConstructor
 public class Work {
 
     @Id
@@ -30,41 +36,21 @@ public class Work {
     @JoinColumn(name = "teacher_id", nullable = false)
     private Teacher teacher;
 
+    /** Одна тема не може бути закріплена за двома студентами. */
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "topic_id", unique = true)
     private Topic topic;
 
+    /** Прийнята заявка; null, якщо роботу закріплено вручну. */
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "selection_id", unique = true)
     private Selection selection;
 
-    @Column(name = "status", nullable = false, length = 32)
-    private String status;
+    @Column(nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
+    private WorkStatus status = WorkStatus.ASSIGNED;
 
+    @CreationTimestamp
     @Column(name = "assigned_at", nullable = false, updatable = false)
     private LocalDateTime assignedAt;
-
-    @PrePersist
-    protected void onCreate() {
-        if (assignedAt == null) {
-            assignedAt = LocalDateTime.now();
-        }
-    }
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public DistributionPeriod getPeriod() { return period; }
-    public void setPeriod(DistributionPeriod period) { this.period = period; }
-    public Student getStudent() { return student; }
-    public void setStudent(Student student) { this.student = student; }
-    public Teacher getTeacher() { return teacher; }
-    public void setTeacher(Teacher teacher) { this.teacher = teacher; }
-    public Topic getTopic() { return topic; }
-    public void setTopic(Topic topic) { this.topic = topic; }
-    public Selection getSelection() { return selection; }
-    public void setSelection(Selection selection) { this.selection = selection; }
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
-    public LocalDateTime getAssignedAt() { return assignedAt; }
-    public void setAssignedAt(LocalDateTime assignedAt) { this.assignedAt = assignedAt; }
 }

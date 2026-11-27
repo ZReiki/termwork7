@@ -1,9 +1,18 @@
 package ua.edu.nuos.termwork7.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+/**
+ * Академічна група (таблиця academic_groups).
+ */
 @Entity
-@Table(name = "`groups`")
+@Table(name = "academic_groups")
+@Getter
+@Setter
+@NoArgsConstructor
 public class AcademicGroup {
 
     @Id
@@ -11,7 +20,7 @@ public class AcademicGroup {
     @Column(name = "group_id")
     private Long id;
 
-    @Column(name = "name", nullable = false, unique = true, length = 32)
+    @Column(nullable = false, unique = true, length = 32)
     private String name;
 
     @Column(name = "admission_year", nullable = false)
@@ -23,20 +32,8 @@ public class AcademicGroup {
     @Column(name = "department_name", length = 150)
     private String departmentName;
 
+    /** Куратор групи. Він відкриває періоди розподілу кваліфікаційних робіт. */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "curator_teacher_id", nullable = false)
     private Teacher curator;
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-    public Integer getAdmissionYear() { return admissionYear; }
-    public void setAdmissionYear(Integer admissionYear) { this.admissionYear = admissionYear; }
-    public String getSpecialtyCode() { return specialtyCode; }
-    public void setSpecialtyCode(String specialtyCode) { this.specialtyCode = specialtyCode; }
-    public String getDepartmentName() { return departmentName; }
-    public void setDepartmentName(String departmentName) { this.departmentName = departmentName; }
-    public Teacher getCurator() { return curator; }
-    public void setCurator(Teacher curator) { this.curator = curator; }
 }

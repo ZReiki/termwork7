@@ -1,9 +1,18 @@
 package ua.edu.nuos.termwork7.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+/**
+ * Профіль викладача, наукового керівника (таблиця teachers).
+ */
 @Entity
 @Table(name = "teachers")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Teacher {
 
     @Id
@@ -18,15 +27,6 @@ public class Teacher {
     @Column(name = "academic_title", length = 100)
     private String academicTitle;
 
-    @Column(name = "degree", length = 100)
+    @Column(length = 100)
     private String degree;
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
-    public String getAcademicTitle() { return academicTitle; }
-    public void setAcademicTitle(String academicTitle) { this.academicTitle = academicTitle; }
-    public String getDegree() { return degree; }
-    public void setDegree(String degree) { this.degree = degree; }
 }

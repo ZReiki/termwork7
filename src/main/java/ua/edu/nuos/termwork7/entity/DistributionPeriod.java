@@ -1,10 +1,21 @@
 package ua.edu.nuos.termwork7.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 
+/**
+ * Період розподілу для групи (таблиця distribution_periods).
+ * Курсовий період відкриває викладач дисципліни, кваліфікаційний — куратор групи.
+ */
 @Entity
 @Table(name = "distribution_periods")
+@Getter
+@Setter
+@NoArgsConstructor
 public class DistributionPeriod {
 
     @Id
@@ -16,11 +27,12 @@ public class DistributionPeriod {
     @JoinColumn(name = "group_id", nullable = false)
     private AcademicGroup group;
 
-    @Column(name = "title", nullable = false, length = 200)
+    @Column(nullable = false, length = 200)
     private String title;
 
     @Column(name = "work_type", nullable = false, length = 32)
-    private String workType;
+    @Enumerated(EnumType.STRING)
+    private WorkType workType;
 
     @Column(name = "academic_year", nullable = false, length = 32)
     private String academicYear;
@@ -31,23 +43,7 @@ public class DistributionPeriod {
     @Column(name = "end_date", nullable = false)
     private LocalDateTime endDate;
 
-    @Column(name = "status", nullable = false, length = 32)
-    private String status;
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public AcademicGroup getGroup() { return group; }
-    public void setGroup(AcademicGroup group) { this.group = group; }
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public String getWorkType() { return workType; }
-    public void setWorkType(String workType) { this.workType = workType; }
-    public String getAcademicYear() { return academicYear; }
-    public void setAcademicYear(String academicYear) { this.academicYear = academicYear; }
-    public LocalDateTime getStartDate() { return startDate; }
-    public void setStartDate(LocalDateTime startDate) { this.startDate = startDate; }
-    public LocalDateTime getEndDate() { return endDate; }
-    public void setEndDate(LocalDateTime endDate) { this.endDate = endDate; }
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    @Column(nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
+    private PeriodStatus status = PeriodStatus.OPEN;
 }

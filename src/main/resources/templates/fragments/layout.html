@@ -7,11 +7,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${title} + ' — ThesisFlow'">ThesisFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
+<!-- верхнє меню: пункти залежать від ролі користувача (табл. 3.2) -->
 <nav class="navbar navbar-expand-lg navbar-dark navbar-brand-custom shadow-sm">
     <div class="container">
         <a class="navbar-brand fw-semibold" th:href="@{/}">ThesisFlow НУК</a>
@@ -22,41 +25,27 @@
 
         <div class="collapse navbar-collapse" id="mainNav" sec:authorize="isAuthenticated()">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <!-- Адміністратор -->
+                <!-- адміністратор -->
                 <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/teachers}">Викладачі та ролі</a>
+                    <a class="nav-link" th:href="@{/admin/teachers}">Викладачі</a>
                 </li>
                 <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/quotas}">Ліміти</a>
+                    <a class="nav-link" th:href="@{/admin/groups}">Групи та студенти</a>
                 </li>
 
-                <!-- Викладач -->
-                <li class="nav-item" sec:authorize="hasAnyRole('TEACHER', 'CURATOR')">
-                    <a class="nav-link" th:href="@{/teacher/topics}">Мої теми</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasAnyRole('TEACHER', 'CURATOR')">
-                    <a class="nav-link" th:href="@{/teacher/selections}">Вхідні заявки</a>
+                <!-- викладач (куратор — теж викладач, тому пункт той самий) -->
+                <li class="nav-item" sec:authorize="hasRole('TEACHER')">
+                    <a class="nav-link" th:href="@{/teacher/periods}">Мої періоди</a>
                 </li>
 
-                <!-- Куратор -->
-                <li class="nav-item" sec:authorize="hasRole('CURATOR')">
-                    <a class="nav-link" th:href="@{/curator/groups}">Групи та старости</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('CURATOR')">
-                    <a class="nav-link" th:href="@{/curator/summary}">Зведений розподіл</a>
-                </li>
-
-                <!-- Студент та староста -->
+                <!-- студент (староста бачить зведення групи на сторінці періоду) -->
                 <li class="nav-item" sec:authorize="hasRole('STUDENT')">
-                    <a class="nav-link" th:href="@{/student/selection}">Вибір теми</a>
-                </li>
-                <li class="nav-item" th:if="${isHeadman == true}" sec:authorize="hasRole('STUDENT')">
-                    <a class="nav-link" th:href="@{/student/group-status}">Розподіл групи</a>
+                    <a class="nav-link" th:href="@{/student}">Мої періоди</a>
                 </li>
             </ul>
 
             <div class="d-flex align-items-center gap-3 text-white small">
-                <span sec:authentication="principal.fullName">Користувач</span>
+                <span sec:authentication="principal.shortName">Користувач</span>
                 <form th:action="@{/logout}" method="post" class="m-0">
                     <button type="submit" class="btn btn-outline-light btn-sm">Вийти</button>
                 </form>
@@ -66,6 +55,7 @@
 </nav>
 
 <main class="container my-4 flex-grow-1">
+    <!-- повідомлення після дії: зелене (успіх) або червоне (порушено правило) -->
     <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
         <span th:text="${successMessage}"></span>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрити"></button>

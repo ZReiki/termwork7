@@ -1,9 +1,18 @@
 package ua.edu.nuos.termwork7.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+/**
+ * Тема роботи (таблиця topics). Пропонує викладач або сам студент.
+ */
 @Entity
 @Table(name = "topics")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Topic {
 
     @Id
@@ -19,31 +28,18 @@ public class Topic {
     @JoinColumn(name = "teacher_id", nullable = false)
     private Teacher teacher;
 
+    /** Заповнено, якщо тему запропонував студент. */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "proposed_by_student_id")
-    private Student proposedByStudent;
+    private Student proposedBy;
 
-    @Column(name = "title", nullable = false, length = 500)
+    @Column(nullable = false, length = 500)
     private String title;
 
-    @Column(name = "description", columnDefinition = "TEXT")
+    @Column(columnDefinition = "text")
     private String description;
 
-    @Column(name = "status", nullable = false, length = 32)
-    private String status;
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public DistributionPeriod getPeriod() { return period; }
-    public void setPeriod(DistributionPeriod period) { this.period = period; }
-    public Teacher getTeacher() { return teacher; }
-    public void setTeacher(Teacher teacher) { this.teacher = teacher; }
-    public Student getProposedByStudent() { return proposedByStudent; }
-    public void setProposedByStudent(Student proposedByStudent) { this.proposedByStudent = proposedByStudent; }
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    @Column(nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
+    private TopicStatus status = TopicStatus.ACTIVE;
 }

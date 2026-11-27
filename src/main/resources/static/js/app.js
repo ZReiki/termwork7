@@ -1,29 +1,22 @@
+// форма заявки студента: показує потрібні поля залежно від обраного варіанту
 document.addEventListener("DOMContentLoaded", () => {
-    const modeRadios = document.querySelectorAll('input[name="selectionMode"]');
-    const topicBlock = document.getElementById("topicSelectBlock");
-    const customTopicBlock = document.getElementById("customTopicBlock");
-    const topicSelect = document.getElementById("topicId");
-    const proposedTitleInput = document.getElementById("proposedTitle");
-
-    if (!modeRadios.length || !topicBlock || !customTopicBlock) {
+    const radios = document.querySelectorAll('input[name="mode"]');
+    if (!radios.length) {
         return;
     }
+    const topicBlock = document.getElementById("topicBlock");
+    const teacherBlock = document.getElementById("teacherBlock");
+    const customBlock = document.getElementById("customBlock");
 
-    const syncMode = () => {
-        const selected = document.querySelector('input[name="selectionMode"]:checked');
-        const mode = selected ? selected.value : "LIST";
-
-        topicBlock.classList.toggle("d-none", mode !== "LIST");
-        customTopicBlock.classList.toggle("d-none", mode !== "CUSTOM");
-
-        if (mode !== "LIST" && topicSelect) {
-            topicSelect.value = "";
-        }
-        if (mode !== "CUSTOM" && proposedTitleInput) {
-            proposedTitleInput.value = "";
+    const update = () => {
+        const mode = document.querySelector('input[name="mode"]:checked').value;
+        topicBlock.classList.toggle("d-none", mode !== "LIST");      // тема зі списку: керівник визначається темою
+        customBlock.classList.toggle("d-none", mode !== "CUSTOM");
+        if (teacherBlock) {                                          // вибір керівника є лише у ВКР
+            teacherBlock.classList.toggle("d-none", mode === "LIST");
         }
     };
 
-    modeRadios.forEach(radio => radio.addEventListener("change", syncMode));
-    syncMode();
+    radios.forEach(r => r.addEventListener("change", update));
+    update();
 });

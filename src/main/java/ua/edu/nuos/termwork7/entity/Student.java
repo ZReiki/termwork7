@@ -1,9 +1,18 @@
 package ua.edu.nuos.termwork7.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+/**
+ * Профіль студента (таблиця students).
+ */
 @Entity
 @Table(name = "students")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Student {
 
     @Id
@@ -22,17 +31,7 @@ public class Student {
     @Column(name = "student_card_no", unique = true, length = 32)
     private String studentCardNo;
 
+    /** Староста групи: бачить зведену таблицю своєї групи (лише перегляд). */
     @Column(name = "is_headman", nullable = false)
-    private Boolean isHeadman = false;
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
-    public AcademicGroup getGroup() { return group; }
-    public void setGroup(AcademicGroup group) { this.group = group; }
-    public String getStudentCardNo() { return studentCardNo; }
-    public void setStudentCardNo(String studentCardNo) { this.studentCardNo = studentCardNo; }
-    public Boolean getIsHeadman() { return isHeadman; }
-    public void setIsHeadman(Boolean isHeadman) { this.isHeadman = isHeadman; }
+    private boolean headman;
 }

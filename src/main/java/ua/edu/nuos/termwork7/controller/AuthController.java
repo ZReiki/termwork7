@@ -4,34 +4,31 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
+/**
+ * Сторінка входу і перехід до кабінету своєї ролі після входу.
+ * Саму перевірку логіна й пароля виконує Spring Security.
+ */
 @Controller
 public class AuthController {
 
     @GetMapping("/login")
-    public String loginPage(Authentication authentication) {
-        if (authentication != null && authentication.isAuthenticated()) {
-            return "redirect:/";
-        }
+    public String login() {
         return "auth/login";
     }
 
+    /** Куратор працює в кабінеті викладача (з додатковими пунктами меню). */
     @GetMapping("/")
-    public String home(Authentication authentication) {
-        if (authentication == null || !authentication.isAuthenticated()) {
-            return "redirect:/login";
-        }
-        if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
+    public String home(Authentication auth) {
+        if (hasRole(auth, "ROLE_ADMIN")) {
             return "redirect:/admin/teachers";
         }
-        if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_CURATOR"))) {
-            return "redirect:/curator/groups";
+        if (hasRole(auth, "ROLE_TEACHER") || hasRole(auth, "ROLE_CURATOR")) {
+            return "redirect:/teacher/periods";
         }
-        if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_TEACHER"))) {
-            return "redirect:/teacher/topics";
-        }
-        if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_STUDENT"))) {
-            return "redirect:/student/selection";
-        }
-        return "redirect:/login";
+        return "redirect:/student";
+    }
+
+    private boolean hasRole(Authentication auth, String role) {
+        return auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals(role));
     }
 }
