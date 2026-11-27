@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Групи та студенти', ~{::section})}">
+<section>
+    <h1 class="h3 page-title mb-1">Групи та студенти</h1>
+    <p class="text-muted">Відкрийте групу, щоб додати, заблокувати чи видалити студентів.</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light"><tr><th>Група</th><th>Рік вступу</th><th>Спеціальність</th><th>Куратор</th><th>Студентів</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="g : ${groups}">
+                    <td class="fw-semibold" th:text="${g.name}"></td>
+                    <td th:text="${g.admissionYear}"></td>
+                    <td th:text="${g.specialtyCode}"></td>
+                    <td th:text="${g.curator.user.shortName}"></td>
+                    <td th:text="${sizes[g.id]}"></td>
+                    <td class="text-end"><a th:href="@{/admin/groups/{id}(id=${g.id})}" class="btn btn-brand btn-sm">Відкрити</a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(groups)}"><td colspan="6" class="text-muted">Груп ще немає</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card shadow-sm p-4">
+        <h2 class="h5 mb-3">Нова група</h2>
+        <form th:action="@{/admin/groups}" method="post">
+            <div class="row g-3">
+                <div class="col-md-2"><label class="form-label">Шифр</label><input name="name" class="form-control" required placeholder="4141"></div>
+                <div class="col-md-2"><label class="form-label">Рік вступу</label><input name="admissionYear" type="number" class="form-control" required></div>
+                <div class="col-md-4"><label class="form-label">Спеціальність</label><input name="specialtyCode" class="form-control" placeholder="121 Інженерія ПЗ"></div>
+                <div class="col-md-4"><label class="form-label">Кафедра</label><input name="departmentName" class="form-control"></div>
+                <div class="col-md-6"><label class="form-label">Куратор</label>
+                    <select name="curatorId" class="form-select" required>
+                        <option th:each="t : ${teachers}" th:value="${t.id}" th:text="${t.user.fullName}"></option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-brand mt-3">Створити групу</button>
+        </form>
+    </div>
+</section>
+</html>

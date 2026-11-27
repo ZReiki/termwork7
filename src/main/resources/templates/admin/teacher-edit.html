@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Редагування викладача', ~{::section})}">
+<section>
+    <h1 class="h3 page-title mb-3">Редагування: <span th:text="${teacher.user.fullName}"></span></h1>
+    <div class="card shadow-sm p-4">
+        <form th:action="@{/admin/teachers/{id}(id=${teacher.id})}" method="post">
+            <div class="row g-3">
+                <div class="col-md-4"><label class="form-label">Прізвище</label><input name="lastName" th:value="${teacher.user.lastName}" class="form-control" required></div>
+                <div class="col-md-4"><label class="form-label">Ім'я</label><input name="firstName" th:value="${teacher.user.firstName}" class="form-control" required></div>
+                <div class="col-md-4"><label class="form-label">По батькові</label><input name="middleName" th:value="${teacher.user.middleName}" class="form-control"></div>
+                <div class="col-md-4"><label class="form-label">Email</label><input name="email" type="email" th:value="${teacher.user.email}" class="form-control" required></div>
+                <div class="col-md-4"><label class="form-label">Новий пароль</label><input name="password" type="password" class="form-control" placeholder="залиште порожнім, щоб не змінювати"></div>
+                <div class="col-md-2"><label class="form-label">Посада</label><input name="academicTitle" th:value="${teacher.academicTitle}" class="form-control"></div>
+                <div class="col-md-2"><label class="form-label">Ступінь</label><input name="degree" th:value="${teacher.degree}" class="form-control"></div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-brand">Зберегти</button>
+                <a th:href="@{/admin/teachers}" class="btn btn-outline-secondary">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</section>
+</html>
