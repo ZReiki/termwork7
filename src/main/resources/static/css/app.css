@@ -1,0 +1,55 @@
+:root {
+    --brand-primary: #0F2C59;
+    --brand-secondary: #475569;
+    --surface-bg: #F4F6F9;
+    --surface-card: #FFFFFF;
+    --status-success: #15803D;
+    --status-warning: #B45309;
+    --status-danger: #B91C1C;
+    --status-info: #0369A1;
+}
+
+html, body {
+    min-width: 360px;
+    background-color: var(--surface-bg);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1E293B;
+}
+
+.navbar-brand-custom {
+    background-color: var(--brand-primary);
+}
+
+.btn-brand {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #FFFFFF;
+}
+
+.btn-brand:hover, .btn-brand:focus {
+    background-color: #091C3A;
+    border-color: #091C3A;
+    color: #FFFFFF;
+}
+
+.card {
+    background-color: var(--surface-card);
+    border: 1px solid #E2E8F0;
+    border-radius: 0.5rem;
+}
+
+.badge-accepted { background-color: var(--status-success); color: #FFFFFF; }
+.badge-pending  { background-color: var(--status-warning); color: #FFFFFF; }
+.badge-rejected { background-color: var(--status-danger); color: #FFFFFF; }
+.badge-open     { background-color: var(--status-info); color: #FFFFFF; }
+
+@media (max-width: 575.98px) {
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+    .page-title {
+        font-size: 1.25rem;
+    }
+}

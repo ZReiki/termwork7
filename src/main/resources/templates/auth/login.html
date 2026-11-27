@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Вхід до системи', ~{::section})}">
+<section>
+    <div class="row justify-content-center my-4">
+        <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+            <div class="card shadow-sm p-4">
+                <h1 class="h4 page-title mb-3 text-center">Вхід у ThesisFlow</h1>
+
+                <div th:if="${param.error}" class="alert alert-danger py-2 small" role="alert">
+                    Невірний email або пароль, або обліковий запис неактивний.
+                </div>
+                <div th:if="${param.logout}" class="alert alert-info py-2 small" role="alert">
+                    Ви вийшли із системи.
+                </div>
+
+                <form th:action="@{/login}" method="post" novalidate>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Електронна пошта</label>
+                        <input id="email" name="email" type="email" class="form-control" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Пароль</label>
+                        <input id="password" name="password" type="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-brand w-100">Увійти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+</html>
