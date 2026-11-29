@@ -15,7 +15,6 @@ import java.util.List;
  */
 @Service
 public class ExportService {
-
     private static final String[] HEADERS = {"№", "Студент", "Група", "Науковий керівник", "Тема роботи", "Стан"};
 
     /** CSV з роздільником «;» і позначкою BOM, щоб Excel правильно показав кирилицю. */

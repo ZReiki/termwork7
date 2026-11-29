@@ -21,7 +21,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest
 @Import(TestSchemaConfig.class)
 class DataSqlTests {
-
     @Autowired
     private JdbcTemplate jdbc;
 

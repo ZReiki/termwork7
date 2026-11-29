@@ -10,11 +10,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface TeacherQuotaRepository extends JpaRepository<TeacherQuota, Long> {
-
     List<TeacherQuota> findByPeriodId(Long periodId);
-
     List<TeacherQuota> findByTeacherId(Long teacherId);
-
     Optional<TeacherQuota> findByPeriodIdAndTeacherId(Long periodId, Long teacherId);
 
     /**

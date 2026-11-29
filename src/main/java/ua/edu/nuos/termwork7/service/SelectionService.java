@@ -19,7 +19,6 @@ import java.util.Optional;
  */
 @Service
 public class SelectionService {
-
     private final DistributionPeriodRepository periodRepository;
     private final StudentRepository studentRepository;
     private final TeacherRepository teacherRepository;

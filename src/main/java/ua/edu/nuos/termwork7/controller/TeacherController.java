@@ -149,6 +149,7 @@ public class TeacherController {
         return "redirect:/teacher/periods/" + id + "?tab=table";
     }
 
+    /** Експорт списків у форматах .csv та .xlsx */
     @GetMapping("/periods/{id}/export.csv")
     public ResponseEntity<byte[]> exportCsv(@AuthenticationPrincipal AppUserDetails me, @PathVariable Long id) {
         periodService.findManagedPeriod(me.getUserId(), id);

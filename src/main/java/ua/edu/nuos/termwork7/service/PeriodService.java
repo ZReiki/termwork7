@@ -17,7 +17,6 @@ import java.util.Optional;
  */
 @Service
 public class PeriodService {
-
     /** Рядок таблиці розподілу: один студент групи і його стан у періоді. */
     public record DistributionRow(Student student, Teacher teacher, Topic topic, String state) {
     }

@@ -1,10 +1,13 @@
 package ua.edu.nuos.termwork7.entity;
 
+import lombok.Getter;
+
 /**
  * Стан періоду розподілу.
  * Період створюється одразу відкритим, а після завершення збору його закривають.
  * У базі зберігається назва константи (OPEN або CLOSED), див. CHECK у schema.sql.
  */
+@Getter
 public enum PeriodStatus {
     OPEN("відкритий"),
     CLOSED("закритий");
@@ -16,7 +19,4 @@ public enum PeriodStatus {
         this.label = label;
     }
 
-    public String getLabel() {
-        return label;
-    }
 }

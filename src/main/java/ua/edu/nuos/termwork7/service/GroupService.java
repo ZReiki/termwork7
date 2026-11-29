@@ -13,7 +13,6 @@ import java.util.List;
  */
 @Service
 public class GroupService {
-
     private final AcademicGroupRepository groupRepository;
     private final StudentRepository studentRepository;
     private final TeacherRepository teacherRepository;

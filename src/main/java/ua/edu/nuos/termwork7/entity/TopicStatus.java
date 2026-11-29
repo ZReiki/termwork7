@@ -1,9 +1,12 @@
 package ua.edu.nuos.termwork7.entity;
 
+import lombok.Getter;
+
 /**
  * Стан теми.
  * У базі зберігається назва константи (наприклад, ACTIVE), див. CHECK у schema.sql.
  */
+@Getter
 public enum TopicStatus {
     ACTIVE("активна"),
     ARCHIVED("в архіві");
@@ -13,9 +16,5 @@ public enum TopicStatus {
 
     TopicStatus(String label) {
         this.label = label;
-    }
-
-    public String getLabel() {
-        return label;
     }
 }

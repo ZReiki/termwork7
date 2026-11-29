@@ -1,9 +1,12 @@
 package ua.edu.nuos.termwork7.entity;
 
+import lombok.Getter;
+
 /**
  * Статус розгляду заявки студента.
  * У базі зберігається назва константи (наприклад, PENDING), див. CHECK у schema.sql.
  */
+@Getter
 public enum SelectionStatus {
     PENDING("на розгляді"),
     ACCEPTED("прийнята"),
@@ -14,9 +17,5 @@ public enum SelectionStatus {
 
     SelectionStatus(String label) {
         this.label = label;
-    }
-
-    public String getLabel() {
-        return label;
     }
 }

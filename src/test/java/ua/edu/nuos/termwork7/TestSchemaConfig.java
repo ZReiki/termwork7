@@ -19,7 +19,6 @@ import java.nio.file.Path;
  */
 @TestConfiguration
 public class TestSchemaConfig {
-
     @Bean
     public DataSource dataSource(DataSourceProperties properties) throws IOException {
         DataSource dataSource = properties.initializeDataSourceBuilder().build();

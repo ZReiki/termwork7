@@ -1,5 +1,6 @@
 package ua.edu.nuos.termwork7.security;
 
+import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -15,10 +16,15 @@ import java.util.List;
  * Староста отримує додатково ROLE_HEADMAN.
  */
 public class AppUserDetails implements UserDetails {
-
+    @Getter
     private final Long userId;
     private final String email;
     private final String passwordHash;
+    /**
+     * -- GETTER --
+     * Прізвище та ініціали для шапки сайту.
+     */
+    @Getter
     private final String shortName;
     private final boolean active;
     private final boolean headman;
@@ -38,18 +44,9 @@ public class AppUserDetails implements UserDetails {
         }
     }
 
-    public Long getUserId() {
-        return userId;
-    }
-
     /** Чи є студент старостою (тоді на сторінці періоду видно зведення групи). */
     public boolean isHeadman() {
         return headman;
-    }
-
-    /** Прізвище та ініціали для шапки сайту. */
-    public String getShortName() {
-        return shortName;
     }
 
     @Override

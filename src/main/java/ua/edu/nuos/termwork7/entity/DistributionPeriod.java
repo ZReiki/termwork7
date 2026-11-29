@@ -17,7 +17,6 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 public class DistributionPeriod {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "period_id")

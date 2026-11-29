@@ -14,7 +14,6 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class Role {
-
     public static final String ADMIN = "admin";
     public static final String CURATOR = "curator";
     public static final String TEACHER = "teacher";
